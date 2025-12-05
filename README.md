@@ -1,1 +1,70 @@
-# 12.2
+# Домашнее задание к занятию «Работа с данными (DDL/DML)» - Расулов Магомед
+
+
+### Задание 1
+1.1. Поднимите чистый инстанс MySQL версии 8.0+. Можно использовать локальный сервер или контейнер Docker.
+
+1.2. Создайте учётную запись sys_temp. 
+
+1.3. Выполните запрос на получение списка пользователей в базе данных. (скриншот)
+
+<img width="1463" height="269" alt="image" src="https://github.com/user-attachments/assets/b7da48db-687b-4b10-b319-38364806e0ea" />
+
+
+1.4. Дайте все права для пользователя sys_temp. 
+
+1.5. Выполните запрос на получение списка прав для пользователя sys_temp. (скриншот)
+
+<img width="1478" height="686" alt="image" src="https://github.com/user-attachments/assets/f3ffa672-a943-4196-8f8b-32db8fe02582" />
+
+
+1.6. Переподключитесь к базе данных от имени sys_temp.
+
+Для смены типа аутентификации с sha2 используйте запрос: 
+```sql
+ALTER USER 'sys_temp'@'localhost' IDENTIFIED WITH mysql_native_password BY 'password';
+```
+1.6. По ссылке https://downloads.mysql.com/docs/sakila-db.zip скачайте дамп базы данных.
+
+1.7. Восстановите дамп в базу данных.
+
+1.8. При работе в IDE сформируйте ER-диаграмму получившейся базы данных. При работе в командной строке используйте команду для получения всех таблиц базы данных. (скриншот)
+
+<img width="1325" height="628" alt="image" src="https://github.com/user-attachments/assets/359ca136-e2fd-4dae-8276-182b500189be" />
+
+
+
+### Задание 2
+Составьте таблицу, используя любой текстовый редактор или Excel, в которой должно быть два столбца: в первом должны быть названия таблиц восстановленной базы, во втором названия первичных ключей этих таблиц. Пример: (скриншот/текст)
+```
+Название таблицы | Название первичного ключа
+customer         | customer_id
+```
+
+```
+Название таблицы | Название первичного ключа
+language         | language_id
+film             | film_id
+category         | category_id
+film_category    | film_id; category_id
+actor            | actor_id
+film_actor       | actor_id; film_id
+film_text        | film_id
+inventory        | inventory_id
+customer         | customer_id
+rental           | rental_id
+payment          | payment_id
+store            | store_id
+staff            | staff_id
+address          | adress_id
+city             | city_id
+country          | country_id
+```
+
+
+### Задание 3*
+3.1. Уберите у пользователя sys_temp права на внесение, изменение и удаление данных из базы sakila.
+
+3.2. Выполните запрос на получение списка прав для пользователя sys_temp. (скриншот)
+
+*Результатом работы должны быть скриншоты обозначенных заданий, а также простыня со всеми запросами.*
